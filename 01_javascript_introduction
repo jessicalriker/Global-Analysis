@@ -1,3 +1,6 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var geometry = /* color: #d63000 */ee.Geometry.MultiPoint();
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 print ('Hello, World!')
 
 // Code courtesy of Nick Clinton, Google.
@@ -65,5 +68,68 @@ print (result, 'Earth Engine way');
 //2.8.3 example using ee.List
 var yearList = ee.List.sequence(1980, 2020, 5);
 print(yearList);
+
+
+//2.10.1 Configuring your map
+
+//set up map window
+Map.setOptions('SATELLITE')
+
+//set map options
+var snazzy = require("users/aazuspan/snazzy:styles");
+snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
+
+
+//set center for new zealand
+Map.setCenter(174.0638, -39.298, 11);
+
+// Import SRTM data
+var dataset = ee.Image("CGIAR/SRTM90_V4")
+print (dataset) // Look at the data properties
+
+//add layer
+Map.addLayer(dataset);
+
+
+// customize layer
+Map.addLayer(dataset, {min: 0, max: 2500}, 'custom visualization');
+
+//add color
+Map.addLayer(dataset, {min: 0, max: 2500, palette: ['blue', 'green', 'red']},'custom palette');
+
+// Set up visualisation parameters
+var elevationVis = {
+  min: 0,
+  max: 2500,
+  palette: ['0000ff', '00ffff', 'ffff00', 'ff0000', 'ffffff']
+};
+
+// Add the data layer to the map
+Map.addLayer(dataset, elevationVis, 'Elevation');
+
+//add extra parameteres
+Map.addLayer(dataset, {
+  min: 0,
+  max: 2500,
+  palette: ['blue', 'green', 'red']
+}, 'custom palette', true, 0.6);
+
+//change colors
+var elevationVis = {
+  min: 0,
+  max: 2500,
+  palette: ['blue', 'green', 'yellow', 'red']
+};
+// No data means that you can see the map underneath or it shows up as being transparent
+// the elevation shows as "masked" when looking at the pixels
+
+// Add the protected planet data
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+
+//visualize on map
+Map.addLayer(protected_areas)
+
+//add colors and labels
+Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas')
 
 
