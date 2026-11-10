@@ -49,5 +49,11 @@ var greet = function(name) {
 print(greet('World'));
 print(greet('Readers'));
 
+//make variables respresenting store numbers
+var a = 1;
+var b = 2;
 
-
+//add variables together
+print (a)
+var result = a + b
+print (result, 'javascript way');
