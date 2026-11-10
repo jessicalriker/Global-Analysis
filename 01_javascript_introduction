@@ -57,3 +57,13 @@ var b = 2;
 print (a)
 var result = a + b
 print (result, 'javascript way');
+
+// Computing with Earth Engine
+var result = ee.Number(a).add(b);
+print (result, 'Earth Engine way');
+
+//2.8.3 example using ee.List
+var yearList = ee.List.sequence(1980, 2020, 5);
+print(yearList);
+
+
