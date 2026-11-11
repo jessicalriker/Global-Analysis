@@ -9,12 +9,13 @@ print(deep_ocean)
 
 // bedrock data
 var bedrock = ee.Image("NOAA/NGDC/ETOPO1").select('bedrock');
-print(bedrock)
+print('bedrock', bedrock)
 
 // Hadal trenches and troughs (>6000)
 var HTT = bedrock.lt(-6000).selfMask();
 print('HTT', HTT)
 
 // Abyssal plains (3000-6000m)
+var AP = bedrock.gt(-6000).and(bedrock.lt(-3000)).selfMask();
 
 
