@@ -3,28 +3,49 @@
 // map options
 Map.setOptions('SATELLITE');
 
+// Part 1
 //import data
 var deep_ocean = ee.Image("NOAA/NGDC/ETOPO1");
-print('deep_ocean', deep_ocean)
+print('deep_ocean', deep_ocean);
 
 // bedrock data
 var bedrock = ee.Image("NOAA/NGDC/ETOPO1").select('bedrock');
-print('bedrock', bedrock)
+print('bedrock', bedrock);
 
+
+
+// Part 2
 // Hadal trenches and troughs (>6000)
 var HTT = bedrock.lt(-6000).selfMask();
-print('HTT', HTT)
+print('HTT', HTT);
+
 
 // Abyssal plains (3000-6000m)
 var AP = bedrock.gt(-6000).and(bedrock.lt(-3000)).selfMask();
-print('AP', AP)
+print('AP', AP);
+
 
 // Continental and island slopes (250-3000m)
 var CIS = bedrock.gt(-3000).and(bedrock.lt(-250)).selfMask();
-print('CIS', CIS)
+print('CIS', CIS);
+
 
 //Submarine canyons (deeper than 200m, slopes of >6 degrees)
-var slope = ee.Terrain.slope(bedrock)
+var slope = ee.Terrain.slope(bedrock);
 var SC = bedrock.lt(-200).and(slope.gt(6));
-print('SC', SC)
+print('SC', SC);
+
+
+
+// Part 3
+// takes protected areas to only MPAs
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+var MPAs = protected_areas.filter(ee.Filter.eq('MARINE', 2));
+print('MPAs', MPAs)
+
+
+
+
+
+
 
