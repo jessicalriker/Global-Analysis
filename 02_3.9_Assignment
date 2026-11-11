@@ -32,20 +32,28 @@ print('CIS', CIS);
 
 //Submarine canyons (deeper than 200m, slopes of >6 degrees)
 var slope = ee.Terrain.slope(bedrock);
-var SC = bedrock.lt(-200).and(slope.gt(6));
+var SC = bedrock.lt(-200).and(slope.gt(6)).selfMask();
 print('SC', SC);
 
 
 
-// Part 3
+// Part 3.01
 // takes protected areas to only MPAs
-var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 var MPAs = protected_areas.filter(ee.Filter.eq('MARINE', 2));
-print('MPAs', MPAs)
+print('MPAs', MPAs);
 
 
 
+// Part 3.02
+//add maps
 
+Map.addLayer(HTT, {palette: ['#edc28a']}, 'Hadal trenches and troughs (>6000m)');
+Map.addLayer(AP, {palette: ['#c195f0']}, 'Abyssal plains (3000-6000m)');
+Map.addLayer(CIS, {palette: ['#f255d0']}, 'Continental and island slopes (250-3000m)');
+Map.addLayer(SC, {palette: ['#f5ef7d']}, 'Submarine canyons (>200m, slope >6°)');
+
+Map.addLayer(MPAs, {color: '#98e5eb'}, 'Marine Protected Areas (WDPA)', true);
 
 
 
