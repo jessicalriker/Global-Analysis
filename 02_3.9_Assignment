@@ -13,6 +13,7 @@ print(bedrock)
 
 // Hadal trenches and troughs (>6000)
 var HTT = bedrock.lt(-6000).selfMask();
+print('HTT', HTT)
 
 // Abyssal plains (3000-6000m)
 
