@@ -40,9 +40,10 @@ print('SC', SC);
 // Part 3.01
 // takes protected areas to only MPAs
 var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
-var MPAs = protected_areas.filter(ee.Filter.eq('MARINE', 2));
+var MPAs = protected_areas.filter(ee.Filter.eq('REALM', 'Marine'));
 print('MPAs', MPAs);
-
+print('Total MPAs matched:', MPAs.size());
+print('First feature properties:', protected_areas.first()); // look for how to filter it
 
 
 // Part 3.02
