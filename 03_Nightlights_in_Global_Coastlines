@@ -1,0 +1,5 @@
+// Workshop 3 - Nightlights in global coastlines
+
+// Population
+var population = ee.ImageCollection("CIEISIN/GPWv411/GPW_Population_Count")
+print (population)
