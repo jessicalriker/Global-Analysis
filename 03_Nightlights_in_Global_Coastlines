@@ -128,3 +128,62 @@ Export.table.toAsset({
 
 
 
+//  4.5 Global change GRIDS
+
+// Pop_change same as above
+// Nighttime light change between 2000 and 2013 same as above
+
+
+// Coastal grid cells only
+var coastGrids = grid.filter(ee.Filter.bounds(coast));
+
+// Average nighttime light change per grid cell
+var nl_changePerGrid = nl_change.reduceRegions({
+  collection: coastGrids,
+  reducer: ee.Reducer.mean(),
+  scale: 1000
+});
+
+print('First grid - nighttime light change:',
+      nl_changePerGrid.first());
+
+
+// Average population change per grid cell
+var pop_changePerGrid = pop_change.reduceRegions({
+  collection: coastGrids,
+  reducer: ee.Reducer.mean(),
+  scale: 1000
+});
+
+print('First grid - population change:',
+      pop_changePerGrid.first());
+
+
+// 4.6 Scaling your analysis: Export results
+
+// Export population results
+Export.table.toAsset({
+  collection: pop_changePerGrid,
+  description: 'export_popG_toAsset',
+  assetId: 'pop_changePerGrid'
+});
+
+// Export nighttime light results
+Export.table.toAsset({
+  collection: nl_changePerGrid,
+  description: 'export_nlG_toAsset',
+  assetId: 'nl_changePerGrid'
+});
+
+// add map layers
+// Display population change per grid cell
+Map.addLayer(pop_changePerGrid, {
+  color: 'blue'
+}, 'Population Change Per Grid');
+
+// Display nighttime light change per grid cell
+Map.addLayer(nl_changePerGrid, {
+  color: 'orange'
+}, 'Nightlight Change Per Grid');
+
+
