@@ -1,0 +1,44 @@
+// 4.7 Reviewing My Results
+
+// users/jessicalriker/nl_changePerGrid
+// users/jessicalriker/pop_changePerGrid
+
+// Visualise your data
+var pop_result = ee.FeatureCollection('users/jessicalriker/pop_changePerGrid')
+Map.addLayer(pop_result)
+print (pop_result)
+print('Highest population change:', pop_result.sort('mean', false).first());
+
+
+// Visualise result
+
+var empty = ee.Image().byte() // make an empty image
+var palette = ['green','yellow', 'orange', 'red'];
+var popChangePerEcoregion = empty.paint({
+  featureCollection: pop_result,
+  color:'mean'
+})
+
+Map.addLayer(popChangePerEcoregion, {max:112, palette: palette}, 'popChange_result')
+
+
+// Visualise your data
+var nl_result = ee.FeatureCollection('users/jessicalriker/nl_changePerGrid')
+Map.addLayer(nl_result)
+print (nl_result)
+print('Night Lights change:', nl_result.sort('mean', false).first());
+
+// Visualise result
+
+var empty = ee.Image().byte() // make an empty image
+var palette = ['green','yellow', 'orange', 'red'];
+var nlChangePerEcoregion = empty.paint({
+  featureCollection: nl_result,
+  color:'mean'
+})
+
+Map.addLayer(nlChangePerEcoregion, {min: -7, max:9, palette: palette}, 'nlChange_result')
+
+//print('Minimum:', nl_result.aggregate_min('mean'));
+//print('Maximum:', nl_result.aggregate_max('mean'));
+//print('Median:', nl_result.aggregate_median('mean'));
