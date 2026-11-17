@@ -61,7 +61,7 @@ var ecoregions = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017")
 
 // Here it is for the 5 degree grid option:
 var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_5deg'); // 5 degree grid
-// Map.addLayer(grid, {color:'white'}, '5 Degree Grid')
+// Map.addLayer(grid, {color:'white'}, '5 Degree Grid', false, 0.4)
 
 // Import a coastline
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
@@ -73,7 +73,7 @@ var coastGrids = grid.filter(ee.Filter.bounds(coast));
 
 print('Number of coastal grid cells:', coastGrids.size());
 
-Map.addLayer(coastGrids, {color: 'black'}, 'Coastal Grid Cells');
+// Map.addLayer(coastGrids, {color: 'black'}, 'Coastal Grid Cells');
 
 // 4.5 Global change
 var pop_change = population_2015
@@ -87,6 +87,44 @@ var nl_change = nl_2013
   .clip(coastGrids) // clip it to the coastal ecoregions/grids
 Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -50, max: 50}, 'nl_change', true, 0.9)
 
+// average change in nightlights per ecoregion// Ecoregions that intersect the coastline
+var coast_ecoregions = ecoregions.filter(ee.Filter.bounds(coast));
+
+// Check how many features there are
+// print('Number of coastal ecoregions:', coast_ecoregions.size());
+
+var nl_changePerEcoregion = nl_change.reduceRegions({
+  collection: coast_ecoregions, 
+  reducer: ee.Reducer.mean(), 
+  scale: 1000, // note computing at a larger scale for speed
+});
+print (nl_changePerEcoregion.first()) // look at properties of the first one
+
+// pop_changePerEcoregion
+// Average population change per ecoregion
+var pop_changePerEcoregion = pop_change.reduceRegions({
+  collection: coast_ecoregions,
+  reducer: ee.Reducer.mean(),
+  scale: 1000
+});
+
+print('First ecoregion - population change:', pop_changePerEcoregion.first());
+
+// 4.6	Scaling your analysis: the importance of export
+// Export the result
+// Approx 10-20 minute export for scale = 1000.
+// Export the result to asset
+Export.table.toAsset({
+  collection: pop_changePerEcoregion, //
+  description: 'export_pop_toAsset',
+  assetId:'pop_changePerEcoregion'
+});
+
+Export.table.toAsset({
+  collection: nl_changePerEcoregion, //
+  description: 'export_nl_toAsset',
+  assetId:'nl_changePerEcoregion'
+});
 
 
 
