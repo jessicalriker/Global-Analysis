@@ -163,29 +163,42 @@ print(
 // 4. Package up results and export
 // ****************************/
 
-Export.table.toDrive({
-  collection: coral_area_per_station, //FYI - type: featureCollection
-  description: 'exportToDrive',
-  fileNamePrefix: 'research_stations',
-  fileFormat:'CSV'
-})
+// Export.table.toDrive({
+//   collection: coral_area_per_station, //FYI - type: featureCollection
+//   description: 'exportToDrive',
+//   fileNamePrefix: 'research_stations',
+//   fileFormat:'CSV'
+// })
 
 
-// Create one study area from all research station buffers
-var geometry = bufferedStations.geometry();
+// Export ACA image separately for each research station
 
-// Clip the Allen Coral Atlas image to the study area
-var exportImage = ACA.clip(geometry);
+field_stations.aggregate_array('Station').evaluate(function(stationNames) {
 
-Map.addLayer(exportImage);
+  stationNames.forEach(function(stationName) {
 
-Export.image.toDrive({
-  image: exportImage, //FYI - type: Image
-  description: 'exportImageToDrive',
-  fileNamePrefix: 'aca_orpheus',
-  fileFormat:'GeoTIFF',
-  scale:5
-})
+    // Select the current research station
+    var station = field_stations.filter(
+      ee.Filter.eq('Station', stationName)
+    ).first();
 
+    // Create an 800 m buffer around the station
+    var region = ee.Feature(station).geometry().buffer(distance);
 
+    // Clip the Allen Coral Atlas image to the station buffer
+    var exportImage = ACA.clip(region);
 
+    // Export image to Google Drive
+    Export.image.toDrive({
+      image: exportImage,
+      description: 'ACA_' + stationName.replace(/ /g, '_'),
+      fileNamePrefix: 'ACA_' + stationName.replace(/ /g, '_'),
+      fileFormat: 'GeoTIFF',
+      scale: 5,
+      region: region,
+      maxPixels: 100000000
+    });
+
+  });
+
+});
