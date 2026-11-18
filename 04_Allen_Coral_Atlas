@@ -67,8 +67,6 @@ var Daydream = /* color: #0ddeff */ee.Feature(
   // Global Variables
 var distance = 800 // metres we are allowed to snorkel from the station
 Map.setOptions('SATELLITE')
-Map.setCenter( 148.81355647, -20.25561732, 16) // zoom to Daydream island
-Map.setCenter( 151.914, -23.441, 17) // zoom
 
 
 // Research station locations - here you’ll probably put your research stations
@@ -85,9 +83,109 @@ print('ACA band names:', ACA.bandNames());
 
 
   // Add ACA to map
-Map.addLayer(ACA.select('benthic'), {}, 'ACA Benthic');
+Map.addLayer(ACA.select('benthic'), {}, 'ACA Benthic', false);
 Map.addLayer(field_stations, {color: 'red'}, 'Research Stations');
-Map.centerObject(field_stations, 11);
 
+  // Select benthic band
+var benthic = ACA.select('benthic');
+print('Benthic layer:', benthic);
+
+  // Build binary image: 1 = coral/algae, 0 = everything else
+var coral = benthic.eq(15);
+print('Binary coral image:', coral);
+
+  // Mask all 0 values
+var coral_masked = coral.selfMask();
+
+Map.addLayer(coral_masked, {
+  palette: ['red']
+}, 'Coral and Algae Only');
+
+
+
+  // Select the first research station
+var first_station = ee.Feature(field_stations.first());
+print('First research station:', first_station);
+
+  // Create a 1 km buffer around the first station
+var buffered = first_station.buffer(800);
+
+print('Buffered station:', buffered);
+
+Map.addLayer(buffered, {
+  color: 'blue'
+}, 'Station Buffer', false);
+
+
+  // Create a function to buffer each station
+var bufferer = function(feature) {
+  var buffered = feature.buffer(800);
+  return buffered;
+};
+
+  // Apply bufferer to every research station
+var bufferedStations = field_stations.map(bufferer);
+  // Print buffered stations
+print('Buffered research stations:', bufferedStations);
+
+Map.addLayer(bufferedStations, {
+  color: 'blue'
+}, 'Buffered Research Stations');
+
+
+// 5.5.4 Calculate area of coral close to all of the research stations
+
+  // Calculate coral pixel area
+var coral_area = coral
+  .multiply(ee.Image.pixelArea());
+  
+  // Calculate total coral area within each buffer
+var coral_area_per_station = coral_area.reduceRegions({
+  reducer: ee.Reducer.sum(), // ee.Reducer.sum()	Adds together all coral pixel areas.
+  collection: bufferedStations, //collection: bufferedStations	Performs the calculation separately for each station buffer.
+  scale: 5 //scale: 5	Uses the ACA's 5-metre pixel resolution.
+});
+
+
+print('Coral area per research station:', coral_area_per_station);
+Map.addLayer(coral_area_per_station, {
+  color: 'pink'
+}, 'Coral Area Per Station');
+
+print(
+  'Stations ranked by coral area (m²):',
+  coral_area_per_station.sort('sum', false)
+);
 
 // Exports / results
+
+// ****************************/
+// 4. Package up results and export
+// ****************************/
+
+Export.table.toDrive({
+  collection: coral_area_per_station, //FYI - type: featureCollection
+  description: 'exportToDrive',
+  fileNamePrefix: 'research_stations',
+  fileFormat:'CSV'
+})
+
+
+// Create one study area from all research station buffers
+var geometry = bufferedStations.geometry();
+
+// Clip the Allen Coral Atlas image to the study area
+var exportImage = ACA.clip(geometry);
+
+Map.addLayer(exportImage);
+
+Export.image.toDrive({
+  image: exportImage, //FYI - type: Image
+  description: 'exportImageToDrive',
+  fileNamePrefix: 'aca_orpheus',
+  fileFormat:'GeoTIFF',
+  scale:5
+})
+
+
+
