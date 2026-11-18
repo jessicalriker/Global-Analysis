@@ -1,0 +1,18 @@
+// Workshop 4 - Allen Coral Atlas
+
+// Global variables - data imports and any constants can go in here
+
+  // Global Variables
+var distance = 800 // metres we are allowed to snorkel from the station
+
+Map.setOptions('SATELLITE')
+Map.setCenter( 148.81555647, -20.25161732, 17) // zoom
+
+
+// Research station locations - here you’ll probably put your research stations
+
+// Vector operations - anything you need to do to your research stations
+
+// ACA operations - this is where you’ll get ACA set
+
+// Exports / results
