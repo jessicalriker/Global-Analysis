@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jessica Riker">
+
+<title>Earth Engine Scripts</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Earth_Engine_Scripts_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Earth_Engine_Scripts_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Earth_Engine_Scripts_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Earth_Engine_Scripts_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Earth_Engine_Scripts_files/libs/quarto-html/popper.min.js"></script>
+<script src="Earth_Engine_Scripts_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Earth_Engine_Scripts_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Earth_Engine_Scripts_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Earth_Engine_Scripts_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Earth_Engine_Scripts_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Earth_Engine_Scripts_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Earth_Engine_Scripts_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Earth Engine Scripts</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jessica Riker </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{js}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">//| eval: false</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Paste your Earth Engine JavaScript code here</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>01_javascript_Introduction</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{js}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">//| eval: false</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">/**** Start of imports. If edited, may not auto-convert in the playground. ****/</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> geometry <span class="op">=</span> <span class="co">/* color: #d63000 */</span>ee<span class="op">.</span><span class="at">Geometry</span><span class="op">.</span><span class="fu">MultiPoint</span>()<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">/***** End of imports. If edited, may not auto-convert in the playground. *****/</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('Hello, World!')</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">// // Code courtesy of Nick Clinton, Google.</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">// // The first thing you do in any programming language:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">// print('Hello, World!'); // string</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">// // Line comments start with two forward slashes. Like this line.</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">// // Variables are used to store objects, and are defined using the keyword var.</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">// var the_answer = 42; //number</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">// print(the_answer)</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">// // Create variable</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">// var city = 'San Francisco';</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">// // print variable</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co">// // create a new variable called population and assigns a number as its value</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co">// var population = 873965;</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">// print (population);</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">// print('The value for the population variable is:', population);</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">// //make a list</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co">// var cities = ['San Francisco', 'Los Angeles', 'New York', 'Atlanta'];</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co">// print (cities);</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co">// // create objects</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co">// var cityData = {</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="co">//     'city': 'San Francisco',</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co">//     'coordinates': [-122.4194, 37.7749],</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co">//     'population': 873965</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co">// };</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co">// print(cityData);</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co">// // functions</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co">// // Functions can be defined as a way to reuse code and make it easier to read</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co">// var my_hello_function = function(string) {</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="co">//   return 'Hello ' + string + '!';</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co">// };</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co">// print(my_hello_function('world'));</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="co">// // another example of function</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co">// var greet = function(name) {</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="co">//     return 'Hello ' + name;</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="co">// };</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co">// print(greet('World'));</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="co">// print(greet('Readers'));</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="co">// //make variables respresenting store numbers</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="co">// var a = 1;</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="co">// var b = 2;</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="co">// //add variables together</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="co">// print (a)</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="co">// var result = a + b</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="co">// print (result, 'javascript way');</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="co">// // Computing with Earth Engine</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="co">// var result = ee.Number(a).add(b);</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="co">// print (result, 'Earth Engine way');</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="co">// //2.8.3 example using ee.List</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="co">// var yearList = ee.List.sequence(1980, 2020, 5);</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="co">// print(yearList);</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="co">// //2.10.1 Configuring your map</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="co">// //set up map window</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.setOptions('SATELLITE')</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="co">// //set map options</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co">// var snazzy = require("users/aazuspan/snazzy:styles");</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="co">// snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="co">// //set center for new zealand</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.setCenter(174.0638, -39.298, 11);</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="co">// // Import SRTM data</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="co">// var dataset = ee.Image("CGIAR/SRTM90_V4")</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="co">// print (dataset) // Look at the data properties</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="co">// //add layer</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(dataset);</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="co">// // customize layer</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(dataset, {min: 0, max: 2500}, 'custom visualization');</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="co">// //add color</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(dataset, {min: 0, max: 2500, palette: ['blue', 'green', 'red']},'custom palette');</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="co">// // Set up visualisation parameters</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="co">// var elevationVis = {</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="co">//   min: 0,</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="co">//   max: 2500,</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="co">//   palette: ['0000ff', '00ffff', 'ffff00', 'ff0000', 'ffffff']</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="co">// };</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="co">// // Add the data layer to the map</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(dataset, elevationVis, 'Elevation');</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a><span class="co">// //add extra parameteres</span></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(dataset,{min: 0, max:2500, palette: ['black', 'blue', 'orange', 'yellow']})</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="co">// //change colors</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="co">// var elevationVis = {</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="co">//   min: 0,</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="co">//   max: 2500,</span></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="co">//   palette: ['blue', 'green', 'yellow', 'red']</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a><span class="co">// };</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="co">// // No data means that you can see the map underneath or it shows up as being transparent</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="co">// // the elevation shows as "masked" when looking at the pixels</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="co">// // Add the protected planet data</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="co">// var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="co">// //visualize on map</span></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(protected_areas)</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="co">// //add colors and labels</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(protected_areas, {color: 'yellow'}, 'Protected Areas')</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="co">// //how many PAs on Earth?</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="co">// var no_pas = protected_areas.size()</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="co">// print('Number of PAs:', no_pas); //Number of PAs: 483191</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="co">// //set up map window</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.setOptions('SATELLITE')</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a><span class="co">// //var first_pa = protected_areas.sort('STATUS_YR', false).first()</span></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a><span class="co">// //print('First PA:', first_pa)</span></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="co">// //how many national parks?</span></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a><span class="co">// var national_parks = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));</span></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="co">// print('National Park Size:', national_parks.size());</span></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(national_parks, {color: 'lime'}, 'national parks');</span></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="co">// // Spatial filter</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="co">// var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="co">// print('countries', countries); // print it</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(countries) // look at it</span></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a><span class="co">// var nz = countries.filter(ee.Filter.eq('country_co', 'NZ')) //filter to NZ</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(nz,{color: 'white'}, 'nz'); // add to map</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="co">// // Filter PAs to NZ boundaries</span></span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a><span class="co">// var nz_pas = protected_areas.filter(ee.Filter.bounds (nz));</span></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="co">// print('No. pas in NZ:', nz_pas.size()) // answer: 10130</span></span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(nz_pas, {color: '#a12a88'}, 'NZ PAs');</span></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a><span class="co">//set map to satellite</span></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">setOptions</span>(<span class="st">'SATELLITE'</span>)<span class="op">;</span></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="co">// How many 'national parks' (e.g. Paluma) are in NZ?</span></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="co">// Filter protected areas to National Parks</span></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> nz <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">"USDOS/LSIB_SIMPLE/2017"</span>)</span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">eq</span>(<span class="st">'country_co'</span><span class="op">,</span> <span class="st">'NZ'</span>))<span class="op">;</span></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(nz)</span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> nz_nps <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">"WCMC/WDPA/current/polygons"</span>)</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">eq</span>(<span class="st">'IUCN_CAT'</span><span class="op">,</span> <span class="st">'II'</span>))</span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">bounds</span> (nz))<span class="op">;</span></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="co">// Print number of National Parks</span></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">'Number of National Parks in NZ:'</span><span class="op">,</span> nz_nps<span class="op">.</span><span class="fu">size</span>())<span class="op">;</span> <span class="co">//answer: 18</span></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="co">// Add National Parks to map</span></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(nz_nps<span class="op">,</span> {<span class="dt">color</span><span class="op">:</span> <span class="st">'#4a87f2'</span>}<span class="op">,</span> <span class="st">'NZ National Parks'</span>)<span class="op">;</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>02_Filters_and_Computations</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{js}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">//| eval: false</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Computation in earth engine</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">setOptions</span>(<span class="st">'SATELLITE'</span>)<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">// var srtm = ee.Image("CGIAR/SRTM90_V4")</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(srtm, {palette: ['black', '#f84001', '#ff9047', 'yellow', 'white', 'black'], min: 0, max:2500}, 'srtm')</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">// // var srtm_fixed = srtm.add(10)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">// // Map.addLayer(srtm_fixed, {palette: ['black', '#f84001', '#ff9047', 'yellow', 'white', 'black'], min: 0, max:2500}, 'srtm')</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">// var snow_line = srtm.gt(1800).selfMask()</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">// var tree_line = srtm.gt(1015).selfMask()</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(tree_line, {palette: ['black', 'green']}, 'tree threshold')</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(snow_line, {palette: ['black', 'pink']}, 'snow threshold')</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">// // Calculate Slope</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co">// var slope = ee.Terrain.slope(srtm)</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(slope, {palette: ['black', "white"]}, 'slope')</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">// 3.6 Region Reducers</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co">// Add the protected planet data</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> protected_areas <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">"WCMC/WDPA/current/polygons"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co">// Find Taranaki NP</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co">// var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki')</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co">// Load elevation dataset</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> elevation <span class="op">=</span> ee<span class="op">.</span><span class="fu">Image</span>(<span class="st">'CGIAR/SRTM90_V4'</span>)<span class="op">;</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co">// // Calculate terrain slope</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a> <span class="kw">var</span> slope <span class="op">=</span> ee<span class="op">.</span><span class="at">Terrain</span><span class="op">.</span><span class="fu">slope</span>(elevation)<span class="op">;</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="co">// // Apply a spatial reducer to estimate mean slope</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="co">// var slopeOutput = slope.reduceRegion({ </span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="co">//   reducer: ee.Reducer.mean(), // we compute the mean of all slope pixel values in the national park</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="co">//   geometry: taranaki,</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="co">//   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co">// })</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('slope mean', slopeOutput)</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co">// // Try clipping to see if it's any different.</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="co">// var taranakiSlope = slope.clip(taranaki)</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer (taranakiSlope, {palette: ['white', 'darkred', 'black'], min:0, max:45}, 'taranaki slope')</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="co">// var slopeOutput2 = taranakiSlope.reduceRegion({</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="co">//   reducer: ee.Reducer.mean(), // we compute the mean of all slope pixel values in the national park</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="co">//   geometry: taranaki,</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="co">//   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="co">// })</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('slopeOutput2', slopeOutput2) // same answer</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="co">// // Use reduce regions with a different reducer (Max)</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="co">// var elevOutput_Max = elevation.reduceRegion({</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co">//   reducer: ee.Reducer.max(), // we compute the max of all pixel values in the national park</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="co">//   geometry: taranaki,</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="co">//   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="co">// })</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('Max elevation', elevOutput_Max)</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="co">// // Use reduce regions with a different reducer (min)</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co">// var elevOutput_Min = elevation.reduceRegion({</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="co">//   reducer: ee.Reducer.min(), // we compute the min of all slope pixel values in the national park</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="co">//   geometry: taranaki,</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="co">//   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="co">// })</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('Min elevation', elevOutput_Min)</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="co">// // Use reduce regions with a different reducer</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="co">// var elevOutput_MinMax = elevation.reduceRegion({</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="co">//   reducer: ee.Reducer.minMax(), // we compute the mean of all slope pixel values in the national park</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="co">//   geometry: taranaki,</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="co">//   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="co">// })</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('elevation: Min &amp; Max', elevOutput_MinMax)</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a><span class="co">// // Create binary image for elevations above 1500m</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a><span class="co">// var elevGt1500 = elevation.gt(1500);</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="co">// Map.addLayer(elevGt1500, {min: 0, max: 1, palette: ['white', 'red']}, 'Elevation above 1500m');</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="co">// // Get area of &gt;1500m</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="co">// var areaGt1500m = elevGt1500 // binary 1 == yes</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="co">//   .multiply (ee.Image.pixelArea()) // get the area of each pixel</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a><span class="co">//   .reduceRegion({</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="co">//   reducer: ee.Reducer.sum(), // sum all pixel areas together</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a><span class="co">//   geometry: taranaki,</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="co">//   scale:90 </span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="co">// })</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('The area of Taranaki above 1500m (m2)', areaGt1500m) // in square metres</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="co">// print ('The area of Taranaki above 1500m (km2)', ee.Number(areaGt1500m.get('elevation')).divide(1000 * 1000)) // in square metres</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="co">// 3.7 Image Reducers</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> dataset <span class="op">=</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">'WORLDCLIM/V1/MONTHLY'</span>)<span class="op">;</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span> (dataset) <span class="co">// 12 images where each one is a month</span></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a><span class="co">// Get two months</span></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> jan_climate <span class="op">=</span> ee<span class="op">.</span><span class="fu">Image</span> (<span class="st">"WORLDCLIM/V1/MONTHLY/01"</span>)</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> july_climate <span class="op">=</span> ee<span class="op">.</span><span class="fu">Image</span> (<span class="st">"WORLDCLIM/V1/MONTHLY/07"</span>)</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="co">// Select their average temperature bands</span></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> jan_climate_avg <span class="op">=</span> jan_climate<span class="op">.</span><span class="fu">select</span>(<span class="st">'tavg'</span>)<span class="op">.</span><span class="fu">multiply</span>(<span class="fl">0.1</span>) <span class="co">// get average band</span></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> july_climate_avg <span class="op">=</span> july_climate<span class="op">.</span><span class="fu">select</span>(<span class="st">'tavg'</span>)<span class="op">.</span><span class="fu">multiply</span>(<span class="fl">0.1</span>)</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="co">// Set vis parameters</span></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> meanTemperatureVis <span class="op">=</span> {</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>  <span class="dt">min</span><span class="op">:</span> <span class="op">-</span><span class="dv">40</span><span class="op">,</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>  <span class="dt">max</span><span class="op">:</span> <span class="dv">30</span><span class="op">,</span></span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>  <span class="dt">palette</span><span class="op">:</span> [<span class="st">'blue'</span><span class="op">,</span> <span class="st">'purple'</span><span class="op">,</span> <span class="st">'cyan'</span><span class="op">,</span> <span class="st">'green'</span><span class="op">,</span> <span class="st">'yellow'</span><span class="op">,</span> <span class="st">'red'</span>]<span class="op">,</span></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(jan_climate_avg<span class="op">,</span> meanTemperatureVis<span class="op">,</span> <span class="st">'janClimate'</span>)</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(july_climate_avg<span class="op">,</span> meanTemperatureVis<span class="op">,</span> <span class="st">'julyClimate'</span>)</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a><span class="co">// Inspect them!</span></span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="co">// Note the pixel scaling error and fix it</span></span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a><span class="co">// Need to divide all pixel values by 10, or multiply by .1 (.multiply(0.1)</span></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="co">// We want to reduce to get the yearly average</span></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> annualMeanTemperature <span class="op">=</span> dataset</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">select</span>(<span class="st">'tavg'</span>)</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">mean</span>() <span class="co">// this is the reducer</span></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">multiply</span>(<span class="fl">0.1</span>)<span class="op">;</span> <span class="co">// scale pixels to real values</span></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">setCenter</span>(<span class="fl">71.7</span><span class="op">,</span> <span class="fl">52.4</span><span class="op">,</span> <span class="dv">3</span>)<span class="op">;</span></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(annualMeanTemperature<span class="op">,</span> meanTemperatureVis<span class="op">,</span> <span class="st">'Mean Annual Temperature'</span>)<span class="op">;</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> dataset <span class="op">=</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">'LANDSAT/LC08/C02/T1_TOA'</span>)</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filterDate</span>(<span class="st">'2017-01-01'</span><span class="op">,</span> <span class="st">'2017-12-31'</span>)<span class="op">;</span> <span class="co">// only images from 2017</span></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> trueColour <span class="op">=</span> dataset<span class="op">.</span><span class="fu">select</span>([<span class="st">'B4'</span><span class="op">,</span> <span class="st">'B3'</span><span class="op">,</span> <span class="st">'B2'</span>])<span class="op">;</span></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> trueColourVis <span class="op">=</span> {</span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a>  <span class="dt">min</span><span class="op">:</span> <span class="fl">0.0</span><span class="op">,</span></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>  <span class="dt">max</span><span class="op">:</span> <span class="fl">0.4</span><span class="op">,</span></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">setCenter</span>(<span class="fl">146.746</span><span class="op">,</span> <span class="op">-</span><span class="fl">19.529</span><span class="op">,</span> <span class="dv">9</span>)<span class="op">;</span></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(trueColour<span class="op">,</span> trueColourVis<span class="op">,</span> <span class="st">'True Colour Landsat'</span>)<span class="op">;</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="co">// 42 images near townsville</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="co">// Let's use reduce these</span></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> LandsatMedian <span class="op">=</span> trueColour<span class="op">.</span><span class="fu">median</span>()</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">addLayer</span>(LandsatMedian<span class="op">,</span> trueColourVis<span class="op">,</span> <span class="st">'True Color Median'</span>)<span class="op">;</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>02_Assignment</p>
+<pre class="{js}"><code>//| eval: false
+// 3.9  Assignment: Mapping the world’s deep ocean ecosystems 
+
+// map options
+Map.setOptions('SATELLITE');
+
+// Part 1
+//import data
+var deep_ocean = ee.Image("NOAA/NGDC/ETOPO1");
+print('deep_ocean', deep_ocean);
+
+// bedrock data
+var bedrock = ee.Image("NOAA/NGDC/ETOPO1").select('bedrock');
+print('bedrock', bedrock);
+
+
+
+// Part 2
+// Hadal trenches and troughs (&gt;6000)
+var HTT = bedrock.lt(-6000).selfMask();
+print('HTT', HTT);
+
+
+// Abyssal plains (3000-6000m)
+var AP = bedrock.gt(-6000).and(bedrock.lt(-3000)).selfMask();
+print('AP', AP);
+
+
+// Continental and island slopes (250-3000m)
+var CIS = bedrock.gt(-3000).and(bedrock.lt(-250)).selfMask();
+print('CIS', CIS);
+
+
+//Submarine canyons (deeper than 200m, slopes of &gt;6 degrees)
+var slope = ee.Terrain.slope(bedrock);
+var SC = bedrock.lt(-200).and(slope.gt(6)).selfMask();
+print('SC', SC);
+
+
+
+// Part 3.01
+// takes protected areas to only MPAs
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
+var MPAs = protected_areas.filter(ee.Filter.eq('REALM', 'Marine'));
+print('MPAs', MPAs);
+print('Total MPAs matched:', MPAs.size());
+print('First feature properties:', protected_areas.first()); // look for how to filter it
+
+
+// Part 3.02
+//add maps
+
+Map.addLayer(HTT, {palette: ['#edc28a']}, 'Hadal trenches and troughs (&gt;6000m)');
+Map.addLayer(AP, {palette: ['#c195f0']}, 'Abyssal plains (3000-6000m)');
+Map.addLayer(CIS, {palette: ['#f255d0']}, 'Continental and island slopes (250-3000m)');
+Map.addLayer(SC, {palette: ['#f5ef7d']}, 'Submarine canyons (&gt;200m, slope &gt;6°)');
+
+Map.addLayer(MPAs, {color: '#98e5eb'}, 'Marine Protected Areas (WDPA)', true);</code></pre>
+<p>03_Nightlights_In_Global_Coastlines</p>
+<pre class="{js}"><code>//| eval: false
+// Workshop 3 - Nightlights in global coastlines
+
+// Population
+var population = ee.ImageCollection('CIESIN/GPWv411/GPW_Population_Count')
+print (population)
+
+//import two images for start and end
+var population_2000 = ee.Image('CIESIN/GPWv411/GPW_Population_Count/gpw_v4_population_count_rev11_2000_30_sec')
+var population_2015 = ee.Image('CIESIN/GPWv411/GPW_Population_Count/gpw_v4_population_count_rev11_2015_30_sec')
+// print (population_2000)
+
+var population_vis = {
+  'max': 1000.0,
+  'palette': [
+    'ffffe7',
+    '86a192',
+    '509791',
+    '307296',
+    '2c4484',
+    '000066'
+  ],
+  'min': 0.0
+};
+// Map.addLayer(population_2000, population_vis, 'population_count_2000');
+// Map.addLayer(population_2015, population_vis, 'population_count_2015');
+
+// Nightlights
+var nl = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS")
+// print (nl)
+
+// get two images for start and end
+var nl_2000 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000')
+var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013')
+
+var nl_2000 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000').select(['avg_vis'], ['nightlight']) //select and rename
+var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013').select(['avg_vis'], ['nightlight'])
+// print ('nightlight 2000 processed', nl_2000);
+// print('Nightlights 2013 processed', nl_2013);
+
+// Visualization parameters
+var nighttimeLightsVis = {
+  min: 3,
+  max: 60,
+  palette: ['black', 'blue', 'yellow', 'white']
+};
+
+// Map.addLayer(nl_2000, nighttimeLightsVis, 'Nighttime Lights 2000');
+// Map.addLayer(nl_2013, nighttimeLightsVis, 'Nighttime Lights 2013');
+
+// 4.3.2    Vector data
+// Using one of our 1, 2, 3 degree grids (**RECOMMENDED**) - this will generate a hotspot map.
+// 5 degree grid
+var worldgrid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_5deg');
+// print('World grid', worldgrid);
+
+// Ecoregions
+// NOTE: Remember to substitute ‘ecoregions’ for the worldgrid_xdeg data!
+
+var ecoregions = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017")
+// Map.addLayer (ecoregions, {color:'green'}, 'ecoregions')
+
+// Here it is for the 5 degree grid option:
+var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_5deg'); // 5 degree grid
+// Map.addLayer(grid, {color:'white'}, '5 Degree Grid', false, 0.4)
+
+// Import a coastline
+var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
+// Map.addLayer(coast, {color:'yellow'}, 'coast') //coastline dataset
+
+// filter the grid / ecoregion feature collection dataset to the global coastline
+// Spatial filter: grid cells that intersect the coastline
+var coastGrids = grid.filter(ee.Filter.bounds(coast));
+
+print('Number of coastal grid cells:', coastGrids.size());
+
+// Map.addLayer(coastGrids, {color: 'black'}, 'Coastal Grid Cells');
+
+// 4.5 Global change
+var pop_change = population_2015
+  .subtract(population_2000)
+  .clip(coastGrids) // remember this should be your grid
+Map.addLayer (pop_change, {palette:  ['red', 'black', 'lime'], min: -500, max: 500}, 'pop_change', true, 0.9)
+print('pop_change', pop_change);
+
+var nl_change = nl_2013
+  .subtract(nl_2000)
+  .clip(coastGrids) // clip it to the coastal ecoregions/grids
+Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -50, max: 50}, 'nl_change', true, 0.9)
+
+// average change in nightlights per ecoregion// Ecoregions that intersect the coastline
+var coast_ecoregions = ecoregions.filter(ee.Filter.bounds(coast));
+
+// Check how many features there are
+// print('Number of coastal ecoregions:', coast_ecoregions.size());
+
+var nl_changePerEcoregion = nl_change.reduceRegions({
+  collection: coast_ecoregions, 
+  reducer: ee.Reducer.mean(), 
+  scale: 1000, // note computing at a larger scale for speed
+});
+print (nl_changePerEcoregion.first()) // look at properties of the first one
+
+// pop_changePerEcoregion
+// Average population change per ecoregion
+var pop_changePerEcoregion = pop_change.reduceRegions({
+  collection: coast_ecoregions,
+  reducer: ee.Reducer.mean(),
+  scale: 1000
+});
+
+print('First ecoregion - population change:', pop_changePerEcoregion.first());
+
+// 4.6  Scaling your analysis: the importance of export
+// Export the result
+// Approx 10-20 minute export for scale = 1000.
+// Export the result to asset
+Export.table.toAsset({
+  collection: pop_changePerEcoregion, //
+  description: 'export_pop_toAsset',
+  assetId:'pop_changePerEcoregion'
+});
+
+Export.table.toAsset({
+  collection: nl_changePerEcoregion, //
+  description: 'export_nl_toAsset',
+  assetId:'nl_changePerEcoregion'
+});
+
+
+
+//  4.5 Global change GRIDS
+
+// Pop_change same as above
+// Nighttime light change between 2000 and 2013 same as above
+
+
+// Coastal grid cells only
+var coastGrids = grid.filter(ee.Filter.bounds(coast));
+
+// Average nighttime light change per grid cell
+var nl_changePerGrid = nl_change.reduceRegions({
+  collection: coastGrids,
+  reducer: ee.Reducer.mean(),
+  scale: 1000
+});
+
+print('First grid - nighttime light change:',
+      nl_changePerGrid.first());
+
+
+// Average population change per grid cell
+var pop_changePerGrid = pop_change.reduceRegions({
+  collection: coastGrids,
+  reducer: ee.Reducer.mean(),
+  scale: 1000
+});
+
+print('First grid - population change:',
+      pop_changePerGrid.first());
+
+
+// 4.6 Scaling your analysis: Export results
+
+// Export population results
+Export.table.toAsset({
+  collection: pop_changePerGrid,
+  description: 'export_popG_toAsset',
+  assetId: 'pop_changePerGrid'
+});
+
+// Export nighttime light results
+Export.table.toAsset({
+  collection: nl_changePerGrid,
+  description: 'export_nlG_toAsset',
+  assetId: 'nl_changePerGrid'
+});
+
+// add map layers
+// Display population change per grid cell
+Map.addLayer(pop_changePerGrid, {
+  color: 'blue'
+}, 'Population Change Per Grid');
+
+// Display nighttime light change per grid cell
+Map.addLayer(nl_changePerGrid, {
+  color: 'orange'
+}, 'Nightlight Change Per Grid');</code></pre>
+<p>03_Assignment</p>
+<pre class="{js}"><code>//| eval: false
+// 4.7 Reviewing My Results
+
+// users/jessicalriker/nl_changePerGrid
+// users/jessicalriker/pop_changePerGrid
+
+// Visualise your data
+var pop_result = ee.FeatureCollection('users/jessicalriker/pop_changePerGrid')
+Map.addLayer(pop_result)
+print (pop_result)
+print('Highest population change:', pop_result.sort('mean', false).first());
+
+
+// Visualise result
+
+var empty = ee.Image().byte() // make an empty image
+var palette = ['green','yellow', 'orange', 'red'];
+var popChangePerEcoregion = empty.paint({
+  featureCollection: pop_result,
+  color:'mean'
+})
+
+Map.addLayer(popChangePerEcoregion, {max:112, palette: palette}, 'popChange_result')
+
+
+// Visualise your data
+var nl_result = ee.FeatureCollection('users/jessicalriker/nl_changePerGrid')
+Map.addLayer(nl_result)
+print (nl_result)
+print('Night Lights change:', nl_result.sort('mean', false).first());
+
+// Visualise result
+
+var empty = ee.Image().byte() // make an empty image
+var palette = ['green','yellow', 'orange', 'red'];
+var nlChangePerEcoregion = empty.paint({
+  featureCollection: nl_result,
+  color:'mean'
+})
+
+Map.addLayer(nlChangePerEcoregion, {min: -7, max:9, palette: palette}, 'nlChange_result')
+
+//print('Minimum:', nl_result.aggregate_min('mean'));
+//print('Maximum:', nl_result.aggregate_max('mean'));
+//print('Median:', nl_result.aggregate_median('mean'));</code></pre>
+<p>04_Allen_Coral_Atlas</p>
+<pre class="{js}"><code>//| eval: false
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var Daydream = /* color: #0ddeff */ee.Feature(
+        ee.Geometry.Point([148.81383541973756, -20.255687777342455]),
+        {
+          "Station": "Living Reef by Daydream Island Resort",
+          "system:index": "0"
+        }),
+    Heron = /* color: #0b4a8b */ee.Feature(
+        ee.Geometry.Point([151.91332030431894, -23.442391377418083]),
+        {
+          "Station": "Heron Island Research Station",
+          "system:index": "0"
+        }),
+    Hamilton = /* color: #6390e2 */ee.Feature(
+        ee.Geometry.Point([148.95576741025732, -20.345789026116016]),
+        {
+          "Station": "Hamilton Island Research Station",
+          "system:index": "0"
+        }),
+    Lizard = /* color: #0f59ff */ee.Feature(
+        ee.Geometry.Point([145.4467811818277, -14.668139633123644]),
+        {
+          "Station": "Lizard Island Research Station",
+          "system:index": "0"
+        }),
+    Orpheus = /* color: #40b6c2 */ee.Feature(
+        ee.Geometry.Point([146.50022463520062, -18.63397128856067]),
+        {
+          "Station": "Orpheus Island Research Station",
+          "system:index": "0"
+        }),
+    Scripps = /* color: #3f1da7 */ee.Feature(
+        ee.Geometry.Point([-117.25127638490295, 32.868266615369656]),
+        {
+          "Station": "scripps institution of oceanography ",
+          "system:index": "0"
+        }),
+    Hopkins = /* color: #1c8c53 */ee.Feature(
+        ee.Geometry.Point([-121.9042431224762, 36.62030549155032]),
+        {
+          "Station": "hopkins marine station ",
+          "system:index": "0"
+        }),
+    GoldringGund = /* color: #a499ff */ee.Feature(
+        ee.Geometry.Point([-85.84866632883606, 10.335252260702342]),
+        {
+          "Station": "Goldring Gund Marine Biology Station",
+          "system:index": "0"
+        }),
+    CharlesDarwin = /* color: #999900 */ee.Feature(
+        ee.Geometry.Point([-90.30415829336926, -0.7424374850530462]),
+        {
+          "Station": "Charles Darwin Research Station",
+          "system:index": "0"
+        }),
+    Aldabra = /* color: #3f9970 */ee.Feature(
+        ee.Geometry.Point([46.205945014715184, -9.401264618408769]),
+        {
+          "Station": "Aldabra Research Station",
+          "system:index": "0"
+        });
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Workshop 4 - Allen Coral Atlas
+
+// Global variables - data imports and any constants can go in here
+
+  // Global Variables
+var distance = 800 // metres we are allowed to snorkel from the station
+Map.setOptions('SATELLITE')
+
+
+// Research station locations - here you’ll probably put your research stations
+var field_stations = ee.FeatureCollection([Heron, Orpheus, Daydream, Hamilton, Lizard, Scripps, Hopkins, GoldringGund, CharlesDarwin, Aldabra])
+print (field_stations)
+
+// Vector operations - anything you need to do to your research stations
+
+
+// ACA operations - this is where you’ll get ACA set
+var ACA = ee.Image("ACA/reef_habitat/v2_0")
+print('Allen Coral Atlas:', ACA);
+print('ACA band names:', ACA.bandNames());
+
+
+  // Add ACA to map
+Map.addLayer(ACA.select('benthic'), {}, 'ACA Benthic', false);
+Map.addLayer(field_stations, {color: 'red'}, 'Research Stations');
+
+  // Select benthic band
+var benthic = ACA.select('benthic');
+print('Benthic layer:', benthic);
+
+  // Build binary image: 1 = coral/algae, 0 = everything else
+var coral = benthic.eq(15);
+print('Binary coral image:', coral);
+
+  // Mask all 0 values
+var coral_masked = coral.selfMask();
+
+Map.addLayer(coral_masked, {
+  palette: ['red']
+}, 'Coral and Algae Only');
+
+
+
+  // Select the first research station
+var first_station = ee.Feature(field_stations.first());
+print('First research station:', first_station);
+
+  // Create a 1 km buffer around the first station
+var buffered = first_station.buffer(800);
+
+print('Buffered station:', buffered);
+
+Map.addLayer(buffered, {
+  color: 'blue'
+}, 'Station Buffer', false);
+
+
+  // Create a function to buffer each station
+var bufferer = function(feature) {
+  var buffered = feature.buffer(800);
+  return buffered;
+};
+
+  // Apply bufferer to every research station
+var bufferedStations = field_stations.map(bufferer);
+  // Print buffered stations
+print('Buffered research stations:', bufferedStations);
+
+Map.addLayer(bufferedStations, {
+  color: 'blue'
+}, 'Buffered Research Stations');
+
+
+// 5.5.4 Calculate area of coral close to all of the research stations
+
+  // Calculate coral pixel area
+var coral_area = coral
+  .multiply(ee.Image.pixelArea());
+  
+  // Calculate total coral area within each buffer
+var coral_area_per_station = coral_area.reduceRegions({
+  reducer: ee.Reducer.sum(), // ee.Reducer.sum()    Adds together all coral pixel areas.
+  collection: bufferedStations, //collection: bufferedStations  Performs the calculation separately for each station buffer.
+  scale: 5 //scale: 5   Uses the ACA's 5-metre pixel resolution.
+});
+
+
+print('Coral area per research station:', coral_area_per_station);
+Map.addLayer(coral_area_per_station, {
+  color: 'pink'
+}, 'Coral Area Per Station');
+
+print(
+  'Stations ranked by coral area (m²):',
+  coral_area_per_station.sort('sum', false)
+);
+
+// Exports / results
+
+// ****************************/
+// 4. Package up results and export
+// ****************************/
+
+// Export.table.toDrive({
+//   collection: coral_area_per_station, //FYI - type: featureCollection
+//   description: 'exportToDrive',
+//   fileNamePrefix: 'research_stations',
+//   fileFormat:'CSV'
+// })
+
+
+// Export ACA image separately for each research station
+
+field_stations.aggregate_array('Station').evaluate(function(stationNames) {
+
+  stationNames.forEach(function(stationName) {
+
+    // Select the current research station
+    var station = field_stations.filter(
+      ee.Filter.eq('Station', stationName)
+    ).first();
+
+    // Create an 800 m buffer around the station
+    var region = ee.Feature(station).geometry().buffer(distance);
+
+    // Clip the Allen Coral Atlas image to the station buffer
+    var exportImage = ACA.clip(region);
+
+    // Export image to Google Drive
+    Export.image.toDrive({
+      image: exportImage,
+      description: 'ACA_' + stationName.replace(/ /g, '_'),
+      fileNamePrefix: 'ACA_' + stationName.replace(/ /g, '_'),
+      fileFormat: 'GeoTIFF',
+      scale: 5,
+      region: region,
+      maxPixels: 100000000
+    });
+
+  });
+
+});</code></pre>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
