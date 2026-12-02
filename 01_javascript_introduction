@@ -1,0 +1,179 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var geometry = /* color: #d63000 */ee.Geometry.MultiPoint();
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// print ('Hello, World!')
+
+// // Code courtesy of Nick Clinton, Google.
+
+// // The first thing you do in any programming language:
+// print('Hello, World!'); // string
+
+// // Line comments start with two forward slashes. Like this line.
+
+// // Variables are used to store objects, and are defined using the keyword var.
+// var the_answer = 42; //number
+
+// print(the_answer)
+
+// // Create variable
+// var city = 'San Francisco';
+
+// // print variable
+
+// // create a new variable called population and assigns a number as its value
+// var population = 873965;
+// print (population);
+
+// print('The value for the population variable is:', population);
+
+// //make a list
+// var cities = ['San Francisco', 'Los Angeles', 'New York', 'Atlanta'];
+// print (cities);
+
+// // create objects
+// var cityData = {
+//     'city': 'San Francisco',
+//     'coordinates': [-122.4194, 37.7749],
+//     'population': 873965
+// };
+// print(cityData);
+
+// // functions
+// // Functions can be defined as a way to reuse code and make it easier to read
+// var my_hello_function = function(string) {
+//   return 'Hello ' + string + '!';
+// };
+// print(my_hello_function('world'));
+
+// // another example of function
+// var greet = function(name) {
+//     return 'Hello ' + name;
+// };
+// print(greet('World'));
+// print(greet('Readers'));
+
+// //make variables respresenting store numbers
+// var a = 1;
+// var b = 2;
+
+// //add variables together
+// print (a)
+// var result = a + b
+// print (result, 'javascript way');
+
+// // Computing with Earth Engine
+// var result = ee.Number(a).add(b);
+// print (result, 'Earth Engine way');
+
+// //2.8.3 example using ee.List
+// var yearList = ee.List.sequence(1980, 2020, 5);
+// print(yearList);
+
+
+// //2.10.1 Configuring your map
+
+// //set up map window
+// Map.setOptions('SATELLITE')
+
+// //set map options
+// var snazzy = require("users/aazuspan/snazzy:styles");
+// snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
+
+
+// //set center for new zealand
+// Map.setCenter(174.0638, -39.298, 11);
+
+// // Import SRTM data
+// var dataset = ee.Image("CGIAR/SRTM90_V4")
+// print (dataset) // Look at the data properties
+
+// //add layer
+// Map.addLayer(dataset);
+
+
+// // customize layer
+// Map.addLayer(dataset, {min: 0, max: 2500}, 'custom visualization');
+
+// //add color
+// Map.addLayer(dataset, {min: 0, max: 2500, palette: ['blue', 'green', 'red']},'custom palette');
+
+// // Set up visualisation parameters
+// var elevationVis = {
+//   min: 0,
+//   max: 2500,
+//   palette: ['0000ff', '00ffff', 'ffff00', 'ff0000', 'ffffff']
+// };
+
+// // Add the data layer to the map
+// Map.addLayer(dataset, elevationVis, 'Elevation');
+
+// //add extra parameteres
+// Map.addLayer(dataset,{min: 0, max:2500, palette: ['black', 'blue', 'orange', 'yellow']})
+
+// //change colors
+// var elevationVis = {
+//   min: 0,
+//   max: 2500,
+//   palette: ['blue', 'green', 'yellow', 'red']
+// };
+// // No data means that you can see the map underneath or it shows up as being transparent
+// // the elevation shows as "masked" when looking at the pixels
+
+// // Add the protected planet data
+// var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+
+// //visualize on map
+// Map.addLayer(protected_areas)
+
+// //add colors and labels
+// Map.addLayer(protected_areas, {color: 'yellow'}, 'Protected Areas')
+
+// //how many PAs on Earth?
+// var no_pas = protected_areas.size()
+// print('Number of PAs:', no_pas); //Number of PAs: 483191
+
+// //set up map window
+// Map.setOptions('SATELLITE')
+
+// //var first_pa = protected_areas.sort('STATUS_YR', false).first()
+// //print('First PA:', first_pa)
+
+// //how many national parks?
+// var national_parks = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));
+// print('National Park Size:', national_parks.size());
+// Map.addLayer(national_parks, {color: 'lime'}, 'national parks');
+
+// // Spatial filter
+// var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+// print('countries', countries); // print it
+// Map.addLayer(countries) // look at it
+
+// var nz = countries.filter(ee.Filter.eq('country_co', 'NZ')) //filter to NZ
+// Map.addLayer(nz,{color: 'white'}, 'nz'); // add to map
+
+// // Filter PAs to NZ boundaries
+// var nz_pas = protected_areas.filter(ee.Filter.bounds (nz));
+// print('No. pas in NZ:', nz_pas.size()) // answer: 10130
+// Map.addLayer(nz_pas, {color: '#a12a88'}, 'NZ PAs');
+
+//set map to satellite
+Map.setOptions('SATELLITE');
+
+// How many 'national parks' (e.g. Paluma) are in NZ?
+
+// Filter protected areas to National Parks
+var nz = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+  .filter(ee.Filter.eq('country_co', 'NZ'));
+print(nz)
+
+var nz_nps = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+  .filter(ee.Filter.eq('IUCN_CAT', 'II'))
+  .filter(ee.Filter.bounds (nz));
+
+// Print number of National Parks
+print('Number of National Parks in NZ:', nz_nps.size()); //answer: 18
+
+// Add National Parks to map
+Map.addLayer(nz_nps, {color: '#4a87f2'}, 'NZ National Parks');
+
+

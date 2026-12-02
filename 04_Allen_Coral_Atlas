@@ -1,0 +1,204 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var Daydream = /* color: #0ddeff */ee.Feature(
+        ee.Geometry.Point([148.81383541973756, -20.255687777342455]),
+        {
+          "Station": "Living Reef by Daydream Island Resort",
+          "system:index": "0"
+        }),
+    Heron = /* color: #0b4a8b */ee.Feature(
+        ee.Geometry.Point([151.91332030431894, -23.442391377418083]),
+        {
+          "Station": "Heron Island Research Station",
+          "system:index": "0"
+        }),
+    Hamilton = /* color: #6390e2 */ee.Feature(
+        ee.Geometry.Point([148.95576741025732, -20.345789026116016]),
+        {
+          "Station": "Hamilton Island Research Station",
+          "system:index": "0"
+        }),
+    Lizard = /* color: #0f59ff */ee.Feature(
+        ee.Geometry.Point([145.4467811818277, -14.668139633123644]),
+        {
+          "Station": "Lizard Island Research Station",
+          "system:index": "0"
+        }),
+    Orpheus = /* color: #40b6c2 */ee.Feature(
+        ee.Geometry.Point([146.50022463520062, -18.63397128856067]),
+        {
+          "Station": "Orpheus Island Research Station",
+          "system:index": "0"
+        }),
+    Scripps = /* color: #3f1da7 */ee.Feature(
+        ee.Geometry.Point([-117.25127638490295, 32.868266615369656]),
+        {
+          "Station": "scripps institution of oceanography ",
+          "system:index": "0"
+        }),
+    Hopkins = /* color: #1c8c53 */ee.Feature(
+        ee.Geometry.Point([-121.9042431224762, 36.62030549155032]),
+        {
+          "Station": "hopkins marine station ",
+          "system:index": "0"
+        }),
+    GoldringGund = /* color: #a499ff */ee.Feature(
+        ee.Geometry.Point([-85.84866632883606, 10.335252260702342]),
+        {
+          "Station": "Goldring Gund Marine Biology Station",
+          "system:index": "0"
+        }),
+    CharlesDarwin = /* color: #999900 */ee.Feature(
+        ee.Geometry.Point([-90.30415829336926, -0.7424374850530462]),
+        {
+          "Station": "Charles Darwin Research Station",
+          "system:index": "0"
+        }),
+    Aldabra = /* color: #3f9970 */ee.Feature(
+        ee.Geometry.Point([46.205945014715184, -9.401264618408769]),
+        {
+          "Station": "Aldabra Research Station",
+          "system:index": "0"
+        });
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Workshop 4 - Allen Coral Atlas
+
+// Global variables - data imports and any constants can go in here
+
+  // Global Variables
+var distance = 800 // metres we are allowed to snorkel from the station
+Map.setOptions('SATELLITE')
+
+
+// Research station locations - here you’ll probably put your research stations
+var field_stations = ee.FeatureCollection([Heron, Orpheus, Daydream, Hamilton, Lizard, Scripps, Hopkins, GoldringGund, CharlesDarwin, Aldabra])
+print (field_stations)
+
+// Vector operations - anything you need to do to your research stations
+
+
+// ACA operations - this is where you’ll get ACA set
+var ACA = ee.Image("ACA/reef_habitat/v2_0")
+print('Allen Coral Atlas:', ACA);
+print('ACA band names:', ACA.bandNames());
+
+
+  // Add ACA to map
+Map.addLayer(ACA.select('benthic'), {}, 'ACA Benthic', false);
+Map.addLayer(field_stations, {color: 'red'}, 'Research Stations');
+
+  // Select benthic band
+var benthic = ACA.select('benthic');
+print('Benthic layer:', benthic);
+
+  // Build binary image: 1 = coral/algae, 0 = everything else
+var coral = benthic.eq(15);
+print('Binary coral image:', coral);
+
+  // Mask all 0 values
+var coral_masked = coral.selfMask();
+
+Map.addLayer(coral_masked, {
+  palette: ['red']
+}, 'Coral and Algae Only');
+
+
+
+  // Select the first research station
+var first_station = ee.Feature(field_stations.first());
+print('First research station:', first_station);
+
+  // Create a 1 km buffer around the first station
+var buffered = first_station.buffer(800);
+
+print('Buffered station:', buffered);
+
+Map.addLayer(buffered, {
+  color: 'blue'
+}, 'Station Buffer', false);
+
+
+  // Create a function to buffer each station
+var bufferer = function(feature) {
+  var buffered = feature.buffer(800);
+  return buffered;
+};
+
+  // Apply bufferer to every research station
+var bufferedStations = field_stations.map(bufferer);
+  // Print buffered stations
+print('Buffered research stations:', bufferedStations);
+
+Map.addLayer(bufferedStations, {
+  color: 'blue'
+}, 'Buffered Research Stations');
+
+
+// 5.5.4 Calculate area of coral close to all of the research stations
+
+  // Calculate coral pixel area
+var coral_area = coral
+  .multiply(ee.Image.pixelArea());
+  
+  // Calculate total coral area within each buffer
+var coral_area_per_station = coral_area.reduceRegions({
+  reducer: ee.Reducer.sum(), // ee.Reducer.sum()	Adds together all coral pixel areas.
+  collection: bufferedStations, //collection: bufferedStations	Performs the calculation separately for each station buffer.
+  scale: 5 //scale: 5	Uses the ACA's 5-metre pixel resolution.
+});
+
+
+print('Coral area per research station:', coral_area_per_station);
+Map.addLayer(coral_area_per_station, {
+  color: 'pink'
+}, 'Coral Area Per Station');
+
+print(
+  'Stations ranked by coral area (m²):',
+  coral_area_per_station.sort('sum', false)
+);
+
+// Exports / results
+
+// ****************************/
+// 4. Package up results and export
+// ****************************/
+
+// Export.table.toDrive({
+//   collection: coral_area_per_station, //FYI - type: featureCollection
+//   description: 'exportToDrive',
+//   fileNamePrefix: 'research_stations',
+//   fileFormat:'CSV'
+// })
+
+
+// Export ACA image separately for each research station
+
+field_stations.aggregate_array('Station').evaluate(function(stationNames) {
+
+  stationNames.forEach(function(stationName) {
+
+    // Select the current research station
+    var station = field_stations.filter(
+      ee.Filter.eq('Station', stationName)
+    ).first();
+
+    // Create an 800 m buffer around the station
+    var region = ee.Feature(station).geometry().buffer(distance);
+
+    // Clip the Allen Coral Atlas image to the station buffer
+    var exportImage = ACA.clip(region);
+
+    // Export image to Google Drive
+    Export.image.toDrive({
+      image: exportImage,
+      description: 'ACA_' + stationName.replace(/ /g, '_'),
+      fileNamePrefix: 'ACA_' + stationName.replace(/ /g, '_'),
+      fileFormat: 'GeoTIFF',
+      scale: 5,
+      region: region,
+      maxPixels: 100000000
+    });
+
+  });
+
+});
