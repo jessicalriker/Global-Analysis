@@ -353,7 +353,7 @@ Map.addLayer(LandsatMedian, trueColourVis, 'True Color Median');
 ```
 
 02_Assignment
-```{js}
+```{{js}}
 //| eval: false
 // 3.9	Assignment: Mapping the world’s deep ocean ecosystems 
 
@@ -489,7 +489,7 @@ ui.root.add(map);
 
 
 03_Nightlights_In_Global_Coastlines
-```{js}
+```{{js}}
 //| eval: false
 // Workshop 3 - Nightlights in global coastlines
 
@@ -730,7 +730,7 @@ Map.addLayer(nlChangePerEcoregion, {min: -7, max:9, palette: palette}, 'nlChange
 ```
 
 04_Allen_Coral_Atlas
-```{js}
+```{{js}}
 //| eval: false
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var Daydream = /* color: #0ddeff */ee.Feature(
