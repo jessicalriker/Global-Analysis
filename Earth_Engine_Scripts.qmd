@@ -963,6 +963,7 @@ Export.table.toDrive({
 });
 ```
 
+For the R code to read the exported CSV and create a formatted table, you can use the following:
 ```{r}
 library(tidyverse)
 library(knitr)
