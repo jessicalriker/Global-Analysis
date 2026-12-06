@@ -412,6 +412,79 @@ Map.addLayer(CIS, {palette: ['#f255d0']}, 'Continental and island slopes (250-30
 Map.addLayer(SC, {palette: ['#f5ef7d']}, 'Submarine canyons (>200m, slope >6°)');
 
 Map.addLayer(MPAs, {color: '#98e5eb'}, 'Marine Protected Areas (WDPA)', true);
+
+// Create app
+
+
+var palette = {
+  htt: '#1B2A4A',
+  ap: '#2B6CB0',
+  cis: '#38B2AC',
+  sc: '#F6AD55',
+  mpa: '#68D391'
+};
+
+var map = ui.Map();
+map.setOptions('SATELLITE');
+map.setCenter(150, -20, 3);
+
+var lyrHTT = ui.Map.Layer(HTT, {palette: [palette.htt]}, 'Hadal trenches and troughs (>6000m)', true);
+var lyrAP = ui.Map.Layer(AP, {palette: [palette.ap]}, 'Abyssal plains (3000-6000m)', true);
+var lyrCIS = ui.Map.Layer(CIS, {palette: [palette.cis]}, 'Continental and island slopes (250-3000m)', true);
+var lyrSC = ui.Map.Layer(SC, {palette: [palette.sc]}, 'Submarine canyons (>200m, slope >6°)', true);
+var lyrMPA = ui.Map.Layer(MPAs, {color: palette.mpa}, 'Marine Protected Areas (WDPA)', true);
+
+map.layers().reset([lyrHTT, lyrAP, lyrCIS, lyrSC, lyrMPA]);
+
+var panel = ui.Panel({
+  style: {
+    width: '350px',
+    padding: '12px',
+    backgroundColor: 'white'
+  }
+});
+
+panel.add(ui.Label({
+  value: 'Deep Ocean Ecosystems',
+  style: {fontSize: '18px', fontWeight: 'bold'}
+}));
+
+panel.add(ui.Label({
+  value: 'Deep-ocean ecosystem classes from NOAA ETOPO1 bedrock with WDPA marine protected areas.',
+  style: {fontSize: '12px'}
+}));
+
+function makeLegendRow(colorHex, labelText, layerObj) {
+  var swatch = ui.Label({
+    style: {
+      backgroundColor: colorHex,
+      padding: '8px',
+      margin: '2px 8px 2px 0',
+      border: '1px solid black'
+    }
+  });
+  var checkbox = ui.Checkbox({
+    label: labelText,
+    value: layerObj.getShown(),
+    onChange: function(checked) {
+      layerObj.setShown(checked);
+    }
+  });
+  return ui.Panel({
+    widgets: [swatch, checkbox],
+    layout: ui.Panel.Layout.Flow('horizontal')
+  });
+}
+
+panel.add(makeLegendRow(palette.htt, 'Hadal trenches and troughs (>6000m)', lyrHTT));
+panel.add(makeLegendRow(palette.ap, 'Abyssal plains (3000-6000m)', lyrAP));
+panel.add(makeLegendRow(palette.cis, 'Continental and island slopes (250-3000m)', lyrCIS));
+panel.add(makeLegendRow(palette.sc, 'Submarine canyons (>200m, slope >6°)', lyrSC));
+panel.add(makeLegendRow(palette.mpa, 'Marine Protected Areas (WDPA)', lyrMPA));
+
+ui.root.clear();
+ui.root.add(panel);
+ui.root.add(map);
 ```
 
 
@@ -862,5 +935,30 @@ field_stations.aggregate_array('Station').evaluate(function(stationNames) {
 
   });
 
+});
+
+// --- Print & Export Sorted Station Table ---
+var sortedStations = coral_area_per_station.sort('sum', false);
+
+sortedStations.evaluate(function(fc) {
+  print('--- Stations Sorted by Coral/Algae Area (800 m buffer) ---');
+  fc.features.forEach(function(f, idx) {
+    var stationName = f.properties.Station;
+    var areaM2 = f.properties.sum;
+    var areaKm2 = areaM2 / 1000000;
+    print(
+      (idx + 1) + '. ' + stationName +
+      ' | ' + areaM2.toFixed(1) + ' m²' +
+      ' | ' + areaKm2.toFixed(4) + ' km²'
+    );
+  });
+});
+
+// Export sorted station summary table to Google Drive
+Export.table.toDrive({
+  collection: sortedStations.select(['Station', 'sum']),
+  description: 'ACA_Stations_Sorted_LowCost',
+  fileNamePrefix: 'ACA_Stations_Sorted_LowCost',
+  fileFormat: 'CSV'
 });
 ```
