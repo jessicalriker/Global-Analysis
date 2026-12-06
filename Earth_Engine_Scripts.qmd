@@ -962,3 +962,47 @@ Export.table.toDrive({
   fileFormat: 'CSV'
 });
 ```
+
+```{r}
+library(tidyverse)
+library(knitr)
+library(gt)
+
+csv_path <- here::here("ACA_Stations_Sorted_LowCost.csv")
+out_dir <- dirname(csv_path)
+
+aca_table <- read_csv(csv_path) |>
+  arrange(desc(sum)) |>
+  mutate(
+    Rank = row_number(),
+    area_km2 = sum / 1e6
+  ) |>
+  select(
+    Rank,
+    Station,
+    `Coral/Algae Area (m²)` = sum,
+    `Coral/Algae Area (km²)` = area_km2
+  )
+
+kable(
+  aca_table,
+  digits = c(0, 0, 1, 4),
+  format.args = list(big.mark = ",")
+)
+
+# Save formatted table as a CSV in the same folder
+write_csv(aca_table, file.path(out_dir, "ACA_Stations_Ranked_Table.csv"))
+
+# Save formatted table as a PNG image in the same folder
+aca_gt <- aca_table |>
+  gt() |>
+  tab_header(
+    title = "Research Stations Ranked by Coral/Algae Area",
+    subtitle = "800 m snorkel buffer (Allen Coral Atlas v2.0, 5 m resolution)"
+  ) |>
+  fmt_number(columns = `Coral/Algae Area (m²)`, decimals = 1, use_seps = TRUE) |>
+  fmt_number(columns = `Coral/Algae Area (km²)`, decimals = 4, use_seps = TRUE)
+
+gtsave(aca_gt, filename = file.path(out_dir, "ACA_Stations_Ranked_Table.png"))
+```
+
